@@ -126,7 +126,6 @@ function categoryIcon(name){
  else if(/প্রযুক্তি|কম্পিউটার|tech|computer/.test(n))k='tech';
  else if(/ব্যবসা|বিজনেস|business|marketing/.test(n))k='business';
  else if(/গল্প|উপন্যাস|story|fiction|সাহিত্য/.test(n))k='story';
- let wrap=el('span','catIcon cat-'+k);wrap.setAttribute('aria-hidden','true');
  const palette={book:['#174c3a','#d8b66a'],money:['#63431d','#f1ca71'],faith:['#14594f','#a7dfc9'],growth:['#423568','#c6b8f1'],health:['#71384b','#f2b4c2'],tech:['#194a70','#9bd8f5'],story:['#5a3471','#e0b5ef'],business:['#754326','#f0c08e']};
  let colors=palette[k]||palette.book;
  let wrap=el('span','catIcon cat-'+k);wrap.setAttribute('aria-hidden','true');
