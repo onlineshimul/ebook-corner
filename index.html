@@ -47,6 +47,35 @@
 #categoryGrid .categoryCard{padding:0 16px 16px;min-height:230px;gap:7px}
 #categoryGrid .categoryCard strong{padding-top:0}
 @media(max-width:540px){#categoryGrid .catIcon{height:110px;width:calc(100% + 16px);margin:0 -8px 5px}#categoryGrid .categoryCard{padding:0 8px 12px;min-height:170px}}
+</style><style>
+/* Premium bookstore visual refresh */
+body{background:#f6f4ee;color:#172f27}
+header{background:#fffdf8;border-bottom:1px solid #e7e1d4}
+.brand{font-family:Georgia,serif;font-size:26px;letter-spacing:-.7px;color:#143e30}
+.hero{background:radial-gradient(ellipse at 85% 20%,#36745a 0%,transparent 36%),linear-gradient(115deg,#092c22,#174c38 65%,#0d3529)}
+.hero-inner{min-height:220px;padding-top:48px;padding-bottom:48px}
+.hero h1{font-family:Georgia,"Noto Serif Bengali",serif;letter-spacing:-.5px}
+.hero .art{font-size:88px;background:radial-gradient(circle,#f3d68c22,transparent 68%);border-radius:50%;padding:22px}
+main{padding-top:30px}
+#categoryHome .section h2{font-family:Georgia,"Noto Serif Bengali",serif;font-size:29px;color:#173d30}
+#categoryHome>p.muted{margin-top:-8px;margin-bottom:22px;color:#788278}
+#categoryGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+#categoryGrid .categoryCard{min-height:255px;padding:0 0 18px;gap:9px;border:1px solid #e8e1d4;border-radius:19px;background:#fff;box-shadow:0 5px 22px #1d33230d;transition:transform .25s,box-shadow .25s}
+#categoryGrid .categoryCard:hover{transform:translateY(-5px);box-shadow:0 16px 32px #193c2b1c}
+#categoryGrid .catIcon{position:relative;display:block;width:100%;height:174px;margin:0 0 7px;border-radius:18px 18px 0 0;overflow:hidden;background:#e7e5d9}
+#categoryGrid .catIcon:before{content:"";position:absolute;inset:35% 0 0;width:auto;height:auto;left:0;top:auto;border:0;border-radius:0;background:linear-gradient(transparent,#071c16a8);z-index:1}
+#categoryGrid .catIcon:after{display:none}
+#categoryGrid .catIcon .categoryPhoto{display:block;width:100%;height:100%;object-fit:cover;transition:transform .45s;filter:saturate(1.04)}
+#categoryGrid .categoryCard:hover .categoryPhoto{transform:scale(1.055)}
+#categoryGrid .categoryCard strong{font-size:20px;color:#173d30;padding:0 17px;line-height:1.35}
+#categoryGrid .categoryCard .muted{align-self:flex-start;margin:0 17px;background:#f2f0e8;color:#657366;border-radius:30px;padding:5px 12px;font-size:12px;font-weight:650}
+#categoryGrid .catIcon.photoFallback{display:grid;place-items:center;background:linear-gradient(135deg,#174d3a,#0d2e24)}
+#categoryGrid .catIcon.photoFallback svg{width:110px;height:100px;filter:drop-shadow(0 7px 6px #0004)}
+.contact{margin-top:42px}
+.contact a{background:#153f30;border:1px solid #d6bd7a;color:#fff7df;padding:13px 26px;border-radius:9px;letter-spacing:.1px}
+footer{background:#102f25;color:#d8e3d8;margin-top:35px;padding:24px}
+@media(max-width:760px){#categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#categoryGrid .categoryCard{min-height:205px;border-radius:15px;padding-bottom:13px}#categoryGrid .catIcon{height:124px;border-radius:15px 15px 0 0;margin-bottom:5px}#categoryGrid .categoryCard strong{font-size:16px;padding:0 11px}#categoryGrid .categoryCard .muted{margin:0 11px;font-size:11px;padding:4px 9px}.hero-inner{min-height:180px;padding-top:30px;padding-bottom:30px}.hero .art{font-size:56px;padding:12px}}
+@media(min-width:761px) and (max-width:980px){#categoryGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
 </style></head><body><header><nav><a class="brand" href="/">📚 Ebook Corner</a><button class="admin" id="cartOpen">🛒 Cart (0)</button></nav></header>
 <section class="hero"><div class="hero-inner"><div><div class="eyebrow">EBOOK CORNER</div><h1>জ্ঞান হোক আপনার সঙ্গী</h1><p>পছন্দের বিষয়ের ডিজিটাল বই সংগ্রহ করুন।</p></div><div class="art" aria-hidden="true">📚</div></div></section>
 <main><div id="categoryHome"><div class="section"><h2>বইয়ের ক্যাটাগরি</h2></div><p class="muted">বই দেখতে একটি ক্যাটাগরিতে ক্লিক করুন।</p><div id="categoryGrid" class="grid"></div></div>
@@ -85,14 +114,14 @@ function categoryIcon(name){
  else if(/গল্প|উপন্যাস|story|fiction|সাহিত্য/.test(n))k='story';
  let wrap=el('span','catIcon cat-'+k);wrap.setAttribute('aria-hidden','true');
  const photos={
- book:'photo-1507842217343-583bb7270b66',
+ book:'photo-1544947950-fa07a98d237f',
  money:'photo-1579621970563-ebec7560ff3e',
  faith:'photo-1609599006353-e629aaabfeae',
- growth:'photo-1499750310107-5fef28a66643',
+ growth:'photo-1455390582262-044cdead277a',
  health:'photo-1505751172876-fa1923c5c528',
- tech:'photo-1518770660439-4636190af475',
- story:'photo-1512820790803-83ca734da794',
- business:'photo-1497366811353-6870744d04b2'
+ tech:'photo-1519389950473-47ba0277781c',
+ story:'photo-1519682337058-a94d519337bc',
+ business:'photo-1486406146926-c627a92ad1ab'
  };
  let img=el('img','categoryPhoto');img.alt='';img.loading='lazy';img.decoding='async';
  img.src='https://images.unsplash.com/'+photos[k]+'?auto=format&fit=crop&w=900&h=540&q=85';
