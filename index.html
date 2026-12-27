@@ -22,6 +22,22 @@
 .contact{text-align:center;display:flex;justify-content:center;align-items:center;margin:30px auto 10px}
 .contact a{display:inline-block;background:#176644;color:white;padding:12px 22px;border-radius:30px;box-shadow:0 4px 12px #17664430}
 @media(max-width:540px){#categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}#categoryGrid .categoryCard{min-height:175px;padding:0 8px 12px;border-radius:16px}#categoryGrid .catIcon{width:calc(100% + 16px);height:105px;margin:0 -8px 5px}#categoryGrid .catIcon svg{width:105px;height:100px}#categoryGrid .categoryCard strong{font-size:16px}#categoryGrid .categoryCard .muted{font-size:11px;padding:4px 8px}}
+</style><style>
+#categoryGrid .categoryCard{background:linear-gradient(160deg,#fff,#f8f5ed);border:1px solid #d9d4c4;box-shadow:0 8px 24px #172f2520;overflow:hidden}
+#categoryGrid .catIcon{height:180px;border-radius:0 0 32% 32% / 0 0 12% 12%;background:radial-gradient(ellipse at 50% 38%,#416e60,#102d27 75%,#081e19);box-shadow:inset 0 0 28px #0004;isolation:isolate}
+#categoryGrid .catIcon:before{width:180px;height:180px;left:50%;top:50%;transform:translate(-50%,-50%);border:1px solid #e9ca7a55;box-shadow:0 0 0 12px #e9ca7a0d,0 0 0 24px #e9ca7a0b}
+#categoryGrid .catIcon:after{border-color:#f5db9255}
+#categoryGrid .cat-money{background:radial-gradient(ellipse at 50% 35%,#a67c39,#51320f 75%,#2e1c0b)}
+#categoryGrid .cat-faith{background:radial-gradient(ellipse at 50% 35%,#397c70,#10453e 75%,#082a27)}
+#categoryGrid .cat-growth{background:radial-gradient(ellipse at 50% 35%,#7462aa,#32234f 75%,#20152e)}
+#categoryGrid .cat-health{background:radial-gradient(ellipse at 50% 35%,#a95067,#5c2539 75%,#341523)}
+#categoryGrid .cat-tech{background:radial-gradient(ellipse at 50% 35%,#427fab,#183d61 75%,#10243e)}
+#categoryGrid .cat-story{background:radial-gradient(ellipse at 50% 35%,#9563a7,#4e295f 75%,#30173e)}
+#categoryGrid .cat-business{background:radial-gradient(ellipse at 50% 35%,#aa7047,#5e3421 75%,#362014)}
+#categoryGrid .catIcon svg{width:174px;height:164px;filter:drop-shadow(0 8px 5px #0006)}
+#categoryGrid .categoryCard strong{padding-top:6px;color:#183d30}
+#categoryGrid .categoryCard .muted{background:#f0ead8;color:#70501e}
+@media(max-width:540px){#categoryGrid .catIcon{height:126px}#categoryGrid .catIcon svg{width:120px;height:116px}#categoryGrid .categoryCard{min-height:195px}}
 </style></head><body><header><nav><a class="brand" href="/">📚 Ebook Corner</a><button class="admin" id="cartOpen">🛒 Cart (0)</button></nav></header>
 <section class="hero"><div class="hero-inner"><div><div class="eyebrow">EBOOK CORNER</div><h1>জ্ঞান হোক আপনার সঙ্গী</h1><p>পছন্দের বিষয়ের ডিজিটাল বই সংগ্রহ করুন।</p></div><div class="art" aria-hidden="true">📚</div></div></section>
 <main><div id="categoryHome"><div class="section"><h2>বইয়ের ক্যাটাগরি</h2></div><p class="muted">বই দেখতে একটি ক্যাটাগরিতে ক্লিক করুন।</p><div id="categoryGrid" class="grid"></div></div>
@@ -59,7 +75,10 @@ function categoryIcon(name){
  else if(/ব্যবসা|বিজনেস|business|marketing/.test(n))k='business';
  else if(/গল্প|উপন্যাস|story|fiction|সাহিত্য/.test(n))k='story';
  let wrap=el('span','catIcon cat-'+k);wrap.setAttribute('aria-hidden','true');
- wrap.innerHTML='<svg viewBox="0 0 104 96"><ellipse cx="52" cy="82" rx="34" ry="5" fill="#182c3b" opacity=".12"/>'+scenes[k]+'</svg>';return wrap;
+ let uid='emblem'+Math.random().toString(36).slice(2);
+ let art=scenes[k].replace(/fill="#([0-9a-f]{6})"/gi,(_,hex)=>'fill="url(#'+uid+'g)"');
+ // Metallic gold medallion, fine engraved rim and luminous highlights.
+ wrap.innerHTML='<svg viewBox="0 0 120 112" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="'+uid+'g" x1="0" y1="0" x2=".8" y2="1"><stop stop-color="#fff4c6"/><stop offset=".25" stop-color="#e8b84f"/><stop offset=".52" stop-color="#fff1a8"/><stop offset=".8" stop-color="#c88b29"/><stop offset="1" stop-color="#855017"/></linearGradient><radialGradient id="'+uid+'b" cx=".35" cy=".2" r=".9"><stop stop-color="#fff4bd"/><stop offset=".35" stop-color="#c9953f"/><stop offset="1" stop-color="#78511f"/></radialGradient></defs><circle cx="60" cy="55" r="48" fill="#0b1e1a" opacity=".25"/><circle cx="60" cy="52" r="46" fill="url(#'+uid+'b)"/><circle cx="60" cy="52" r="42" fill="#173e35" stroke="#ffdf89" stroke-width="1.5"/><circle cx="60" cy="52" r="38" fill="none" stroke="#f7d67b" stroke-width=".8" stroke-dasharray="2 3"/><g transform="translate(20 15) scale(.77)">'+art+'</g><path d="M19 18l2 5 5 2-5 2-2 5-2-5-5-2 5-2zM100 75l2 4 4 2-4 2-2 4-2-4-4-2 4-2z" fill="#ffe8a0"/></svg>';return wrap;
 }
 function showCategories(){selectedCat=null;$('categoryHome').hidden=false;$('bookPage').hidden=true;$('status').textContent=cats.length?'':'কোনো ক্যাটাগরি নেই।';let g=$('categoryGrid');g.replaceChildren();for(let c of cats){let b=el('button','categoryCard');b.type='button';b.append(categoryIcon(c.name||c.title),el('strong','',c.name||c.title||'ক্যাটাগরি'),el('span','muted',products.filter(p=>String(p.category_id)===String(c.id)).length+' টি বই →'));b.onclick=()=>{selectedCat=c.id;$('categoryHome').hidden=true;$('bookPage').hidden=false;$('categoryTitle').textContent=c.name||c.title;$('search').value='';render()};g.append(b)}}
 $('backCats').onclick=showCategories;
