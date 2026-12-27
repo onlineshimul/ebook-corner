@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="bn"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Ebook Corner</title>
+<style>body{font-family:system-ui,sans-serif;background:#f3f6f2;color:#18372b;margin:0}header{background:#176644;color:white;padding:22px}main{max-width:900px;margin:auto;padding:18px}button,select,input{font:inherit;padding:10px;border:1px solid #a9b9af;border-radius:8px}button{background:#176644;color:white;cursor:pointer}.book{background:white;padding:16px;margin:12px 0;border-radius:12px}small{color:#52675b}</style>
+<header><h1>Ebook Corner</h1>আপনার পছন্দের ইবুক</header><main><label>ক্যাটাগরি <select id="cat"><option value="">সব ক্যাটাগরি</option></select></label><p id="status">বই লোড হচ্ছে…</p><div id="books"></div><p><a href="https://wa.me/8801934567019">WhatsApp-এ যোগাযোগ</a></p></main>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
+const db=supabase.createClient('https://jxoygmxmcwimsolhcpeh.supabase.co','sb_publishable_sKxkuK9gJLs0rhVQMjtYXA_8ZbXlXtW');
+const cat=document.getElementById('cat'),status=document.getElementById('status'),books=document.getElementById('books');let products=[];
+function render(){books.replaceChildren();let rows=products.filter(p=>!cat.value||String(p.category_id)===cat.value);status.textContent=rows.length?'':'এখনো কোনো বই নেই।';rows.forEach((p,i)=>{let d=document.createElement('div');d.className='book';let h=document.createElement('h3');h.textContent=(i+1)+'. '+(p.title||p.name||'ইবুক');d.append(h);let t=document.createElement('p');t.textContent='মূল্য: ৳'+(p.price??'—');d.append(t);let a=document.createElement('a');a.href='https://wa.me/8801934567019?text='+encodeURIComponent('আমি এই ইবুকটি কিনতে চাই: '+(p.title||p.name||''));a.textContent='WhatsApp-এ অর্ডার করুন';d.append(a);books.append(d)})}
+cat.onchange=render;
+(async()=>{try{let c=await db.from('categories').select('*');if(c.error)throw c.error;for(let x of c.data){let o=document.createElement('option');o.value=x.id;o.textContent=x.name||x.title;cat.append(o)}let p=await db.from('products').select('*');if(p.error)throw p.error;products=p.data;render()}catch(e){status.textContent='বই লোড করা যায়নি। পরে আবার চেষ্টা করুন।';console.error(e)}})();
+</script></html>
