@@ -76,6 +76,20 @@ main{padding-top:30px}
 footer{background:#102f25;color:#d8e3d8;margin-top:35px;padding:24px}
 @media(max-width:760px){#categoryGrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:13px}#categoryGrid .categoryCard{min-height:205px;border-radius:15px;padding-bottom:13px}#categoryGrid .catIcon{height:124px;border-radius:15px 15px 0 0;margin-bottom:5px}#categoryGrid .categoryCard strong{font-size:16px;padding:0 11px}#categoryGrid .categoryCard .muted{margin:0 11px;font-size:11px;padding:4px 9px}.hero-inner{min-height:180px;padding-top:30px;padding-bottom:30px}.hero .art{font-size:56px;padding:12px}}
 @media(min-width:761px) and (max-width:980px){#categoryGrid{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}}
+</style><style>
+/* Category cards now show a digital reader and open ebook pages */
+#categoryGrid .catIcon{height:166px;background:radial-gradient(ellipse at 50% 30%,#f8edcf,#d8dfd2 72%,#c3d1c6);display:grid;place-items:center;overflow:hidden}
+#categoryGrid .catIcon:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 50% 45%,#fff9 0,transparent 62%);width:auto;height:auto;left:0;top:0;border:0;border-radius:0}
+#categoryGrid .catIcon:after{display:none}
+#categoryGrid .catIcon .ebookArt{position:relative;z-index:1;width:min(96%,330px);height:100%;filter:drop-shadow(0 8px 8px #142c222b)}
+#categoryGrid .cat-money{background:radial-gradient(ellipse at 50% 35%,#fff2ce,#dfc18a)}
+#categoryGrid .cat-faith{background:radial-gradient(ellipse at 50% 35%,#e7f8ef,#9dc9b8)}
+#categoryGrid .cat-growth{background:radial-gradient(ellipse at 50% 35%,#f0eaff,#b9addd)}
+#categoryGrid .cat-health{background:radial-gradient(ellipse at 50% 35%,#fff0f2,#e5b4bf)}
+#categoryGrid .cat-tech{background:radial-gradient(ellipse at 50% 35%,#e9f6ff,#a7c9df)}
+#categoryGrid .cat-story{background:radial-gradient(ellipse at 50% 35%,#f8edff,#d1b4dc)}
+#categoryGrid .cat-business{background:radial-gradient(ellipse at 50% 35%,#fff1e1,#d9b392)}
+@media(max-width:760px){#categoryGrid .catIcon{height:122px}#categoryGrid .catIcon .ebookArt{width:100%}}
 </style></head><body><header><nav><a class="brand" href="/">📚 Ebook Corner</a><button class="admin" id="cartOpen">🛒 Cart (0)</button></nav></header>
 <section class="hero"><div class="hero-inner"><div><div class="eyebrow">EBOOK CORNER</div><h1>জ্ঞান হোক আপনার সঙ্গী</h1><p>পছন্দের বিষয়ের ডিজিটাল বই সংগ্রহ করুন।</p></div><div class="art" aria-hidden="true">📚</div></div></section>
 <main><div id="categoryHome"><div class="section"><h2>বইয়ের ক্যাটাগরি</h2></div><p class="muted">বই দেখতে একটি ক্যাটাগরিতে ক্লিক করুন।</p><div id="categoryGrid" class="grid"></div></div>
@@ -113,20 +127,11 @@ function categoryIcon(name){
  else if(/ব্যবসা|বিজনেস|business|marketing/.test(n))k='business';
  else if(/গল্প|উপন্যাস|story|fiction|সাহিত্য/.test(n))k='story';
  let wrap=el('span','catIcon cat-'+k);wrap.setAttribute('aria-hidden','true');
- const photos={
- book:'photo-1544947950-fa07a98d237f',
- money:'photo-1579621970563-ebec7560ff3e',
- faith:'photo-1609599006353-e629aaabfeae',
- growth:'photo-1455390582262-044cdead277a',
- health:'photo-1505751172876-fa1923c5c528',
- tech:'photo-1519389950473-47ba0277781c',
- story:'photo-1519682337058-a94d519337bc',
- business:'photo-1486406146926-c627a92ad1ab'
- };
- let img=el('img','categoryPhoto');img.alt='';img.loading='lazy';img.decoding='async';
- img.src='https://images.unsplash.com/'+photos[k]+'?auto=format&fit=crop&w=900&h=540&q=85';
- img.onerror=()=>{wrap.classList.add('photoFallback');img.remove();wrap.innerHTML='<svg viewBox="0 0 104 96">'+scenes[k]+'</svg>'};
- wrap.append(img);return wrap;
+ const palette={book:['#174c3a','#d8b66a'],money:['#63431d','#f1ca71'],faith:['#14594f','#a7dfc9'],growth:['#423568','#c6b8f1'],health:['#71384b','#f2b4c2'],tech:['#194a70','#9bd8f5'],story:['#5a3471','#e0b5ef'],business:['#754326','#f0c08e']};
+ let colors=palette[k]||palette.book;
+ let wrap=el('span','catIcon cat-'+k);wrap.setAttribute('aria-hidden','true');
+ wrap.innerHTML='<svg class="ebookArt" viewBox="0 0 320 190"><defs><linearGradient id="bg'+k+'" x1="0" y1="0" x2="1" y2="1"><stop stop-color="'+colors[0]+'"/><stop offset="1" stop-color="#0b211c"/></linearGradient><linearGradient id="gold'+k+'"><stop stop-color="#fff0b2"/><stop offset=".5" stop-color="'+colors[1]+'"/><stop offset="1" stop-color="#a87832"/></linearGradient><filter id="sh'+k+'"><feDropShadow dx="0" dy="8" stdDeviation="6" flood-color="#071a14" flood-opacity=".35"/></filter></defs><ellipse cx="160" cy="170" rx="118" ry="10" fill="#081b16" opacity=".2"/><g filter="url(#sh'+k+')"><path d="M32 128l95-16 73 19-94 20z" fill="#e8d9b8"/><path d="M106 151l94-20 1 8-94 22z" fill="#b99b68"/><g transform="translate(81 13) rotate(-7 85 72)"><rect width="158" height="145" rx="13" fill="#111b1b" stroke="#d8bd7c" stroke-width="3"/><rect x="9" y="10" width="140" height="124" rx="5" fill="url(#bg'+k+')"/><rect x="19" y="20" width="120" height="104" rx="3" fill="#f7f0df"/><path d="M79 20v104M28 33q25-9 47 0v78q-22-9-47 0zM84 33q28-9 47 0v78q-24-9-47 0z" fill="#fffdf5" stroke="#d9c9a9" stroke-width="1.5"/><path d="M35 44h32m-32 8h32m-32 8h25m32-16h32m-32 8h32m-32 8h26" stroke="#9e927c" stroke-width="2.5" stroke-linecap="round"/><path d="M35 78q19-18 36 0v25q-18-14-36 0z" fill="'+colors[0]+'"/><path d="M88 79h34m-34 7h34m-34 7h28" stroke="'+colors[0]+'" stroke-width="3" stroke-linecap="round" opacity=".7"/><circle cx="79" cy="140" r="2.5" fill="#d5c28f"/></g><g transform="translate(218 90) rotate(8)"><path d="M0 14q20-10 39 0v48Q19 53 0 61z" fill="#fff3d8" stroke="#b8955d" stroke-width="2"/><path d="M39 14q20-10 39 0v47Q58 53 39 62z" fill="#f1dfbd" stroke="#b8955d" stroke-width="2"/></g></g><rect x="118" y="2" width="84" height="20" rx="10" fill="url(#gold'+k+')" stroke="#fff0c4"/><text x="160" y="16" text-anchor="middle" font-family="Arial,sans-serif" font-size="10" font-weight="800" letter-spacing="2" fill="#382815">E-BOOK</text></svg>';
+ return wrap;
 }
 function showCategories(){selectedCat=null;$('categoryHome').hidden=false;$('bookPage').hidden=true;$('status').textContent=cats.length?'':'কোনো ক্যাটাগরি নেই।';let g=$('categoryGrid');g.replaceChildren();for(let c of cats){let b=el('button','categoryCard');b.type='button';b.append(categoryIcon(c.name||c.title),el('strong','',c.name||c.title||'ক্যাটাগরি'),el('span','muted',products.filter(p=>String(p.category_id)===String(c.id)).length+' টি বই →'));b.onclick=()=>{selectedCat=c.id;$('categoryHome').hidden=true;$('bookPage').hidden=false;$('categoryTitle').textContent=c.name||c.title;$('search').value='';render()};g.append(b)}}
 $('backCats').onclick=showCategories;
